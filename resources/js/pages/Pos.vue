@@ -90,19 +90,19 @@ const onSaleCompleted = ({ ticket: newTicket, updatedProducts }) => {
                 <div v-if="$page.props.auth?.user" class="flex flex-wrap items-center gap-2 sm:gap-3">
                     <template v-if="$page.props.auth.user.role === 'admin'">
                         <Link
-                        :href="route('admin.products.index')"
-                        class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition"
+                            :href="route('admin.sales')"
+                            class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition"
                         >
-                        Productos
-                    </Link>
-                </template>
-                
-                <Link
-                    :href="route('admin.sales')"
-                    class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition"
-                >
-                    Ventas
-                </Link>
+                            Ventas
+                        </Link>
+                        <Link
+                            :href="route('admin.products.index')"
+                            class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition"
+                        >
+                            Productos
+                        </Link>
+                    </template>
+
                     <button
                         type="button"
                         @click="logout"
